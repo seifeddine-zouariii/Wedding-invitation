@@ -16,7 +16,7 @@
   </div>
 </div>
 <button class="music" id="musicBtn" aria-label="Play or pause music" title="Play or pause music">♪</button>
-<audio id="music" loop preload="auto"><source src="wedding-music.wav" type="audio/wav"></audio>
+<audio id="music" loop preload="auto"><source src="aziz-maraka-mafi-menek.mp3" type="audio/mpeg"></audio>
 <header class="hero">
  <div class="hero-grid">
   <img class="poster" src="save-the-date.png" alt="Save the date card for Seifeddine Zouari and Leila Sarra Chaibi, 26 March 2027">
@@ -32,10 +32,10 @@
 <section class="closing"><div class="closing-inner"><p class="label">With love</p><h2>Seifeddine & Leila Sarra</h2><p>26 March 2027 · Kobbet Ennhas Palace</p></div></section>
 <footer>Seifeddine Zouari & Leila Sarra Chaibi · Made with love</footer>
 <script>
-const GOOGLE_FORM_URL = ""; // Paste the public Google Forms link between the quotation marks.
+const GOOGLE_FORM_URL = "https://forms.gle/HfgZYFHGHxpRjKVw6"; // Paste the public Google Forms link between the quotation marks.
 const weddingDate = new Date('2027-03-26T18:30:00+01:00').getTime();
 const envelopeScreen=document.getElementById('envelopeScreen'),envelope=document.getElementById('envelope'),music=document.getElementById('music'),musicBtn=document.getElementById('musicBtn');
-function openInvite(){envelopeScreen.classList.add('breakseal');setTimeout(()=>{envelopeScreen.classList.add('open');music.play().then(()=>musicBtn.textContent='❚❚').catch(()=>{});},1250)}
+function openInvite(){envelopeScreen.classList.add('breakseal');setTimeout(()=>{envelopeScreen.classList.add('open');music.play().then(()=>musicBtn.textContent='❚❚').catch(()=>{musicBtn.textContent='♪'});},1250)}
 envelope.addEventListener('click',openInvite);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
 musicBtn.addEventListener('click',()=>{if(music.paused){music.play();musicBtn.textContent='❚❚'}else{music.pause();musicBtn.textContent='♪'}});
 function tick(){let d=weddingDate-Date.now();if(d<=0){document.getElementById('countdown').innerHTML='<div class="count" style="grid-column:1/-1"><b>Today</b><span>Our special day</span></div>';return}document.getElementById('days').textContent=String(Math.floor(d/86400000)).padStart(3,'0');document.getElementById('hours').textContent=String(Math.floor(d%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(d%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(d%60000/1000)).padStart(2,'0')}tick();setInterval(tick,1000);
