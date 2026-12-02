@@ -799,16 +799,14 @@ footer {
   animation-delay: 0.3s;
 }
 
-/* =========================================
-   NEW: TUNISIAN HERITAGE DECORATIONS
-========================================= */
+/* =========================
+   TUNISIAN HERITAGE DECORATIONS
+========================= */
 
 .dress {
   position: relative;
   overflow: hidden;
 }
-
-/* Delicate ornamental frame */
 
 .dress::before {
   content: "";
@@ -817,8 +815,6 @@ footer {
   border: 1px solid rgba(237,199,127,0.45);
   pointer-events: none;
 }
-
-/* Decorative gold corner */
 
 .dress::after {
   content: "✦";
@@ -846,8 +842,6 @@ footer {
   margin-bottom: 25px;
 }
 
-/* Gold divider above description */
-
 .dress .intro::before {
   content: "";
   display: block;
@@ -856,8 +850,6 @@ footer {
   margin: 0 auto 25px;
   background: #edc77f;
 }
-
-/* Refined programme timeline */
 
 .program .line::before {
   background: #b58a45;
@@ -869,9 +861,9 @@ footer {
   background: #b58a45;
 }
 
-/* =========================================
-   NEW: ROMANTIC RSVP DESIGN
-========================================= */
+/* =========================
+   ROMANTIC RSVP DESIGN
+========================= */
 
 .rsvp-box {
   position: relative;
@@ -884,8 +876,6 @@ footer {
     #f8edd9
   );
 }
-
-/* Decorative hearts */
 
 .rsvp-box::before {
   content: "♡";
@@ -943,9 +933,9 @@ footer {
   }
 }
 
-/* =========================================
-   NEW: ADD TO CALENDAR BUTTONS
-========================================= */
+/* =========================
+   ADD TO CALENDAR BUTTONS
+========================= */
 
 .calendar-actions {
   display: flex;
@@ -972,8 +962,176 @@ footer {
 }
 
 /* =========================================
-   NEW: MOBILE ADJUSTMENTS
+   NEW: CHILDHOOD PICTURE PRESENTATION
 ========================================= */
+
+.childhood-memory {
+  width: 100%;
+  text-align: center;
+}
+
+.childhood-memory .poster {
+  width: 100%;
+  border: 8px solid #fff9ea;
+  outline: 2px solid #d6b77e;
+  outline-offset: 3px;
+
+  box-shadow:
+    0 18px 45px rgba(76,35,27,0.20),
+    0 5px 15px rgba(181,138,69,0.12);
+
+  transition:
+    box-shadow 0.4s ease,
+    outline-color 0.4s ease;
+}
+
+.childhood-caption {
+  max-width: 420px;
+  margin: 28px auto 0;
+  color: var(--deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.childhood-caption::after {
+  content: "♡";
+  display: block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 25px;
+  font-style: normal;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .childhood-memory .poster:hover {
+    outline-color: var(--gold);
+
+    box-shadow:
+      0 24px 55px rgba(76,35,27,0.25),
+      0 8px 20px rgba(181,138,69,0.18);
+  }
+}
+
+/* =========================================
+   NEW: ROMANTIC CLOSING
+========================================= */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-inner {
+  position: relative;
+  max-width: 850px;
+  width: 100%;
+  padding: 65px 45px;
+  border: 1px solid #d6b77e;
+  background: rgba(255,249,231,0.94);
+
+  box-shadow:
+    0 15px 40px rgba(76,35,27,0.12);
+}
+
+.closing .label {
+  color: var(--red);
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.closing-message {
+  max-width: 580px;
+  margin: 25px auto 30px;
+  color: var(--ink);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.closing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 28px auto;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.closing-divider::before,
+.closing-divider::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 1px;
+  background: #d6b77e;
+}
+
+.closing-date {
+  margin-top: 25px;
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   NEW: PREMIUM MUSIC BUTTON
+========================================= */
+
+.music {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #edc77f;
+  color: #fff8e9;
+  background: var(--deep);
+  font-size: 20px;
+
+  box-shadow:
+    0 8px 22px rgba(0,0,0,0.25),
+    0 0 12px rgba(237,199,127,0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .music:hover {
+    transform: scale(1.08);
+    background: var(--red);
+
+    box-shadow:
+      0 10px 25px rgba(0,0,0,0.3),
+      0 0 20px rgba(237,199,127,0.3);
+  }
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 22px rgba(0,0,0,0.25),
+      0 0 0 rgba(237,199,127,0);
+  }
+
+  50% {
+    box-shadow:
+      0 8px 22px rgba(0,0,0,0.25),
+      0 0 18px rgba(237,199,127,0.45);
+  }
+}
+
+/* Activated by audio events, not by changing playback logic */
+
+.music.music-playing {
+  animation: musicPulse 2.5s ease-in-out infinite;
+}
+
+/* =========================
+   MOBILE ADJUSTMENTS
+========================= */
 
 @media (max-width:520px) {
   .dress::before {
@@ -1004,6 +1162,36 @@ footer {
     width: min(100%,300px);
     text-align: center;
   }
+
+  .childhood-caption {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .closing-inner {
+    padding: 45px 22px;
+  }
+
+  .closing-message {
+    font-size: 17px;
+  }
+
+  .closing-divider::before,
+  .closing-divider::after {
+    width: 40px;
+  }
+
+  .closing-date {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .music {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 14px;
+  }
 }
 
 /* =========================
@@ -1027,8 +1215,14 @@ footer {
 
   .count,
   .rsvp-box .btn.primary,
-  .calendar-actions .btn {
+  .calendar-actions .btn,
+  .childhood-memory .poster,
+  .music {
     transition: none !important;
+  }
+
+  .music.music-playing {
+    animation: none !important;
   }
 }
 
@@ -1094,11 +1288,21 @@ footer {
 <header class="hero">
   <div class="hero-grid">
 
-    <img
-      class="poster"
-      src="save-the-date.png"
-      alt="Save the date card for Seifeddine Zouari and Leila Sarra Chaibi, 26 March 2027"
-    >
+    <!-- ENHANCED CHILDHOOD PICTURE -->
+
+    <div class="childhood-memory">
+
+      <img
+        class="poster"
+        src="save-the-date.png"
+        alt="Save the date card for Seifeddine Zouari and Leila Sarra Chaibi, 26 March 2027"
+      >
+
+      <p class="childhood-caption">
+        A beautiful story, years in the making.
+      </p>
+
+    </div>
 
     <div>
       <p class="kicker">Together with our families</p>
@@ -1239,7 +1443,7 @@ footer {
 
     </div>
 
-    <!-- NEW: ADD TO CALENDAR -->
+    <!-- ADD TO CALENDAR -->
 
     <div class="calendar-actions">
 
@@ -1336,7 +1540,7 @@ footer {
 </section>
 
 <!-- =========================
-     NEW: ROMANTIC RSVP
+     ROMANTIC RSVP
 ========================= -->
 
 <section id="rsvp">
@@ -1376,7 +1580,8 @@ footer {
         ♡ Confirm Your Attendance
       </a>
 
-      <!-- Retained for compatibility with existing RSVP JavaScript -->
+      <!-- Preserved for existing RSVP JavaScript -->
+
       <p class="notice hidden" id="formNotice">
         RSVP form setup notice.
       </p>
@@ -1387,19 +1592,44 @@ footer {
 </section>
 
 <!-- =========================
-     CLOSING
+     NEW ROMANTIC CLOSING
 ========================= -->
 
 <section class="closing">
+
   <div class="closing-inner">
 
-    <p class="label">With love</p>
+    <p class="label">
+      And So Our Forever Begins
+    </p>
 
-    <h2>Seifeddine &amp; Leila Sarra</h2>
+    <div class="closing-divider">
+      ♡
+    </div>
 
-    <p>26 March 2027 · Kobbet Ennhas Palace</p>
+    <p class="closing-message">
+      The most beautiful moments are the ones
+      we share with those we love.
+    </p>
+
+    <h2>
+      Seifeddine &amp; Leila Sarra
+    </h2>
+
+    <div class="closing-divider">
+      ✦
+    </div>
+
+    <p class="closing-date">
+      26 March 2027
+    </p>
+
+    <p>
+      Kobbet Ennhas Palace
+    </p>
 
   </div>
+
 </section>
 
 <footer>
@@ -1642,10 +1872,10 @@ if (GOOGLE_FORM_URL) {
 
 })();
 
-/* =========================================
-   NEW: ADD TO CALENDAR
-   INDEPENDENT FUNCTIONALITY
-========================================= */
+/* =========================
+   EXISTING ADD TO CALENDAR
+   UNCHANGED
+========================= */
 
 (function initializeWeddingCalendar() {
 
@@ -1670,13 +1900,6 @@ if (GOOGLE_FORM_URL) {
     "Guest arrival at 6:00 PM. " +
     "Ceremony begins at 6:30 PM. " +
     "Dress code: Tunisian Traditional.";
-
-  /*
-    Tunisia local time is UTC+1.
-
-    18:00 local = 17:00 UTC
-    20:00 local = 19:00 UTC
-  */
 
   const startUTC = "20270326T170000Z";
   const endUTC = "20270326T190000Z";
@@ -1749,6 +1972,61 @@ if (GOOGLE_FORM_URL) {
 
     }
   );
+
+})();
+
+/* =========================================
+   NEW: MUSIC BUTTON VISUAL STATE
+   DOES NOT CHANGE PLAYBACK LOGIC
+========================================= */
+
+(function initializeMusicVisuals() {
+
+  const audio =
+    document.getElementById("music");
+
+  const button =
+    document.getElementById("musicBtn");
+
+  if (!audio || !button) {
+    return;
+  }
+
+  function showMusicPlaying() {
+    button.classList.add("music-playing");
+
+    button.title = "Pause our song";
+
+    button.setAttribute(
+      "aria-label",
+      "Pause background music"
+    );
+  }
+
+  function showMusicPaused() {
+    button.classList.remove("music-playing");
+
+    button.title = "Play our song";
+
+    button.setAttribute(
+      "aria-label",
+      "Play background music"
+    );
+  }
+
+  audio.addEventListener("play", showMusicPlaying);
+
+  audio.addEventListener("pause", showMusicPaused);
+
+  audio.addEventListener("ended", showMusicPaused);
+
+  /* Synchronize the initial visual state */
+
+  if (!audio.paused) {
+    showMusicPlaying();
+  } else {
+    showMusicPaused();
+  }
 
 })();
 
