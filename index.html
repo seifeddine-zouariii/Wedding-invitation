@@ -40,6 +40,10 @@ body {
   display: none !important;
 }
 
+/* =========================
+   DIGITAL ENVELOPE
+========================= */
+
 .envelope-screen {
   position: fixed;
   inset: 0;
@@ -53,12 +57,13 @@ body {
     #e7cda2 62%,
     #ba835f 100%
   );
-  transition: opacity .8s, visibility .8s;
+  transition: opacity .9s, visibility .9s;
 }
 
 .envelope-screen.open {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 .envelope {
@@ -150,11 +155,11 @@ body {
   padding: 25px;
   border: 1px solid #b6895f;
   background: #fff9e9;
-  transition: transform 1.15s .25s;
+  transition: transform 1.2s cubic-bezier(.22,1,.36,1);
 }
 
 .envelope-screen.breakseal .invite-slip {
-  transform: translateY(-56%);
+  transform: translateY(-65%);
 }
 
 .invite-slip b {
@@ -175,6 +180,51 @@ body {
   text-transform: uppercase;
   font: 700 12px Arial,sans-serif;
 }
+
+/* =========================
+   ENHANCED ENVELOPE ANIMATIONS
+========================= */
+
+@keyframes envelopeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sealGlow {
+  0%, 100% {
+    box-shadow:
+      0 6px 12px #63322666,
+      0 0 0 rgba(237,199,127,0);
+  }
+
+  50% {
+    box-shadow:
+      0 6px 18px #63322666,
+      0 0 24px rgba(237,199,127,.55);
+  }
+}
+
+.envelope {
+  animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+.seal {
+  animation: sealGlow 3s ease-in-out infinite;
+}
+
+.envelope-screen.breakseal .envelope,
+.envelope-screen.breakseal .seal {
+  animation: none;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
 
 .hero {
   min-height: 100vh;
@@ -287,6 +337,10 @@ body {
   background: var(--red);
 }
 
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
 section {
   padding: 90px 20px;
 }
@@ -317,6 +371,10 @@ section {
   font-size: 18px;
   line-height: 1.8;
 }
+
+/* =========================
+   COUNTDOWN
+========================= */
 
 .count-section {
   background: var(--deep);
@@ -354,6 +412,10 @@ section {
   text-transform: uppercase;
 }
 
+/* =========================
+   WEDDING DETAILS
+========================= */
+
 .details {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -382,6 +444,10 @@ section {
 .card p {
   line-height: 1.75;
 }
+
+/* =========================
+   PROGRAMME
+========================= */
 
 .program {
   background: #f0dfc0;
@@ -445,14 +511,15 @@ section {
   margin: 5px 0;
 }
 
-/* DRESS CODE SECTION */
+/* =========================
+   DRESS CODE
+========================= */
 
 .dress {
   background: linear-gradient(#8c1e19ee,#6c1714f2);
   color: white;
 }
 
-/* ONLY COLOR CHANGE: Dress Code label is now gold */
 .dress .label {
   color: #edc77f;
 }
@@ -466,6 +533,10 @@ section {
   color: #edc77f;
   letter-spacing: 14px;
 }
+
+/* =========================
+   RSVP
+========================= */
 
 .rsvp-box {
   max-width: 760px;
@@ -491,6 +562,10 @@ section {
   border-radius: 7px;
 }
 
+/* =========================
+   CLOSING
+========================= */
+
 .closing {
   padding: 100px 20px;
   background:
@@ -512,6 +587,10 @@ section {
   font-weight: normal;
   margin: 0;
 }
+
+/* =========================
+   MUSIC BUTTON
+========================= */
 
 .music {
   position: fixed;
@@ -536,6 +615,10 @@ footer {
   color: #f2d9af;
   font-size: 13px;
 }
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
 
 @media(max-width:820px) {
   .hero-grid {
@@ -565,10 +648,83 @@ footer {
   }
 }
 
+/* =========================
+   SCROLL REVEAL ANIMATIONS
+========================= */
+
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(25px);
+
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.22,1,.36,1);
+}
+
+.js-reveal .reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: .15s !important;
+}
+
+.delay-2 {
+  transition-delay: .3s !important;
+}
+
+.delay-3 {
+  transition-delay: .45s !important;
+}
+
+.card {
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(104,51,38,.13);
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .envelope,
+  .seal {
+    animation: none !important;
+  }
+
+  .js-reveal .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- DIGITAL ENVELOPE -->
 
 <div
   class="envelope-screen"
@@ -580,6 +736,7 @@ footer {
     id="envelope"
     role="button"
     tabindex="0"
+    aria-label="Open the invitation"
   >
     <div class="env-back"></div>
 
@@ -598,6 +755,8 @@ footer {
   </div>
 </div>
 
+<!-- MUSIC -->
+
 <button
   class="music"
   id="musicBtn"
@@ -612,11 +771,13 @@ footer {
   <source src="wedding-music.mp3" type="audio/mpeg">
 </audio>
 
+<!-- HERO -->
+
 <header class="hero">
   <div class="hero-grid">
 
     <img
-      class="poster"
+      class="poster reveal"
       src="save-the-date.png"
       alt="Save the date card for Seifeddine Zouari and Leila Sarra Chaibi, 26 March 2027"
     >
@@ -624,13 +785,15 @@ footer {
     <div>
       <p class="kicker">Together with our families</p>
 
-      <h1>
+      <h1 class="reveal delay-1">
         Seifeddine
         <span>&amp;</span>
         Leila Sarra
       </h1>
 
-      <p class="date">Friday · 26 March 2027</p>
+      <p class="date reveal delay-2">
+        Friday · 26 March 2027
+      </p>
 
       <p class="lead">
         We invite you to celebrate our wedding with us at
@@ -647,8 +810,10 @@ footer {
   </div>
 </header>
 
+<!-- INTRODUCTION -->
+
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <p class="label">A celebration of love</p>
 
     <h2 class="title">Our Special Day</h2>
@@ -661,8 +826,10 @@ footer {
   </div>
 </section>
 
+<!-- COUNTDOWN -->
+
 <section class="count-section">
-  <div class="wrap">
+  <div class="wrap reveal">
     <p class="label">Save the date</p>
 
     <h2 class="title">Counting Down</h2>
@@ -691,6 +858,8 @@ footer {
   </div>
 </section>
 
+<!-- WEDDING DETAILS -->
+
 <section id="details">
   <div class="wrap">
     <p class="label">Wedding details</p>
@@ -699,275 +868,18 @@ footer {
 
     <div class="details">
 
-      <article class="card">
+      <article class="card reveal delay-1">
         <div class="icon">♡</div>
+
         <h3>The Date</h3>
+
         <p>
           Friday<br>
           <strong>26 March 2027</strong>
         </p>
       </article>
 
-      <article class="card">
+      <article class="card reveal delay-2">
         <div class="icon">◷</div>
-        <h3>The Time</h3>
-        <p>
-          Guest arrival at <strong>6:00 PM</strong><br>
-          Ceremony at <strong>6:30 PM</strong><br>
-          Celebration ends at <strong>8:00 PM</strong>
-        </p>
-      </article>
 
-      <article class="card">
-        <div class="icon">⌖</div>
-        <h3>The Venue</h3>
-        <p>
-          <strong>Kobbet Ennhas Palace</strong><br>
-          Tunisia
-        </p>
-
-        <a
-          class="btn"
-          target="_blank"
-          rel="noopener"
-          href="https://maps.app.goo.gl/ZaF5UzBDGvG7Wwkm6"
-        >
-          Open Google Maps
-        </a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="program">
-  <div class="wrap">
-    <p class="label">The programme</p>
-
-    <h2 class="title">Order of the Evening</h2>
-
-    <div class="timeline">
-
-      <div class="event">
-        <div class="time">6:00 PM</div>
-        <div class="line"></div>
-        <div>
-          <h3>Guest Arrival</h3>
-          <p>Welcome and gathering at Kobbet Ennhas Palace.</p>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="time">6:30 PM</div>
-        <div class="line"></div>
-        <div>
-          <h3>Wedding Ceremony</h3>
-          <p>The celebration begins.</p>
-        </div>
-      </div>
-
-      <div class="event">
-        <div class="time">8:00 PM</div>
-        <div class="line"></div>
-        <div>
-          <h3>End of Celebration</h3>
-          <p>Thank you for sharing this special evening with us.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section class="dress">
-  <div class="wrap">
-    <div class="ornament">✦ ◈ ✦</div>
-
-    <p class="label">Dress code</p>
-
-    <h2 class="title">Tunisian Traditional</h2>
-
-    <p class="intro">
-      We warmly invite our guests to celebrate in Tunisian
-      traditional attire and bring the beauty of our heritage to
-      this special evening.
-    </p>
-  </div>
-</section>
-
-<section id="rsvp">
-  <div class="wrap">
-    <p class="label">Kindly reply</p>
-
-    <h2 class="title">RSVP by 26 February 2027</h2>
-
-    <p class="intro">
-      Please confirm your attendance through our online form.
-      The form will ask whether you are attending, the number of
-      guests, guest names and an optional message to the couple.
-    </p>
-
-    <div class="rsvp-box">
-      <h3>We hope you can join us</h3>
-
-      <ul>
-        <li>Attendance: Yes or No</li>
-        <li>Number of guests</li>
-        <li>Full names of guests</li>
-        <li>Optional message to the couple</li>
-      </ul>
-
-      <a
-        class="btn primary"
-        id="rsvpLink"
-        href="#"
-      >
-        Open RSVP Form
-      </a>
-
-      <p class="notice" id="formNotice">
-        Final setup: paste your published Google Forms link into the
-        <strong>GOOGLE_FORM_URL</strong> setting near the bottom of
-        index.html.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="closing">
-  <div class="closing-inner">
-    <p class="label">With love</p>
-
-    <h2>Seifeddine &amp; Leila Sarra</h2>
-
-    <p>26 March 2027 · Kobbet Ennhas Palace</p>
-  </div>
-</section>
-
-<footer>
-  Seifeddine Zouari &amp; Leila Sarra Chaibi · Made with love
-</footer>
-
-<script>
-
-const GOOGLE_FORM_URL =
-  "https://forms.gle/HfgZYFHGHxpRjKVw6";
-
-const weddingDate =
-  new Date("2027-03-26T18:30:00+01:00").getTime();
-
-const envelopeScreen =
-  document.getElementById("envelopeScreen");
-
-const envelope =
-  document.getElementById("envelope");
-
-const music =
-  document.getElementById("music");
-
-const musicBtn =
-  document.getElementById("musicBtn");
-
-function openInvite() {
-  envelopeScreen.classList.add("breakseal");
-
-  setTimeout(() => {
-    envelopeScreen.classList.add("open");
-
-    music
-      .play()
-      .then(() => {
-        musicBtn.textContent = "❚❚";
-      })
-      .catch(() => {});
-  }, 1250);
-}
-
-envelope.addEventListener("click", openInvite);
-
-envelope.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    openInvite();
-  }
-});
-
-musicBtn.addEventListener("click", () => {
-  if (music.paused) {
-    music
-      .play()
-      .then(() => {
-        musicBtn.textContent = "❚❚";
-      })
-      .catch(() => {});
-  } else {
-    music.pause();
-    musicBtn.textContent = "♪";
-  }
-});
-
-function tick() {
-  const remaining = weddingDate - Date.now();
-
-  if (remaining <= 0) {
-    document.getElementById("countdown").innerHTML =
-      '<div class="count" style="grid-column:1/-1">' +
-      "<b>Today</b>" +
-      "<span>Our special day</span>" +
-      "</div>";
-
-    return;
-  }
-
-  document.getElementById("days").textContent =
-    String(
-      Math.floor(remaining / 86400000)
-    ).padStart(3, "0");
-
-  document.getElementById("hours").textContent =
-    String(
-      Math.floor((remaining % 86400000) / 3600000)
-    ).padStart(2, "0");
-
-  document.getElementById("minutes").textContent =
-    String(
-      Math.floor((remaining % 3600000) / 60000)
-    ).padStart(2, "0");
-
-  document.getElementById("seconds").textContent =
-    String(
-      Math.floor((remaining % 60000) / 1000)
-    ).padStart(2, "0");
-}
-
-tick();
-setInterval(tick, 1000);
-
-const rsvp =
-  document.getElementById("rsvpLink");
-
-const notice =
-  document.getElementById("formNotice");
-
-if (GOOGLE_FORM_URL) {
-  rsvp.href = GOOGLE_FORM_URL;
-  rsvp.target = "_blank";
-  rsvp.rel = "noopener";
-  notice.classList.add("hidden");
-} else {
-  rsvp.addEventListener("click", event => {
-    event.preventDefault();
-
-    notice.scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-
-    notice.style.outline = "2px solid #9f251f";
-  });
-}
-
-</script>
-
-</body>
-</html>
+      
