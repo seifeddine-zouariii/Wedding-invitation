@@ -652,6 +652,37 @@ footer {
     animation: none !important;
   }
 }
+
+  /* =========================================
+   ELEGANT SCROLL ANIMATIONS
+   PHASE 1: OUR SPECIAL DAY
+========================================= */
+
+@keyframes elegantReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation activates only when the section becomes visible */
+
+.scroll-visible {
+  animation: elegantReveal 0.7s ease-out both;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-visible {
+    animation: none !important;
+  }
+}
 </style>
   
 </head>
@@ -735,7 +766,7 @@ footer {
   </div>
 </header>
 
-<section>
+<section id="our-story">
   <div class="wrap">
     <p class="label">A celebration of love</p>
 
