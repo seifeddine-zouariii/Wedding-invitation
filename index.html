@@ -375,7 +375,7 @@ section {
 }
 
 /* =========================
-   PREMIUM COUNTDOWN
+   PREMIUM COUNTDOWN DESIGN
 ========================= */
 
 .count-section .label {
@@ -934,7 +934,7 @@ footer {
 }
 
 /* =========================
-   CALENDAR BUTTONS
+   ADD TO CALENDAR BUTTONS
 ========================= */
 
 .calendar-actions {
@@ -961,9 +961,9 @@ footer {
   }
 }
 
-/* =========================
-   CHILDHOOD PICTURE PRESENTATION
-========================= */
+/* =========================================
+   NEW: CHILDHOOD PICTURE PRESENTATION
+========================================= */
 
 .childhood-memory {
   width: 100%;
@@ -972,4 +972,1065 @@ footer {
 
 .childhood-memory .poster {
   width: 100%;
-  border: 8px solid
+  border: 8px solid #fff9ea;
+  outline: 2px solid #d6b77e;
+  outline-offset: 3px;
+
+  box-shadow:
+    0 18px 45px rgba(76,35,27,0.20),
+    0 5px 15px rgba(181,138,69,0.12);
+
+  transition:
+    box-shadow 0.4s ease,
+    outline-color 0.4s ease;
+}
+
+.childhood-caption {
+  max-width: 420px;
+  margin: 28px auto 0;
+  color: var(--deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.childhood-caption::after {
+  content: "♡";
+  display: block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 25px;
+  font-style: normal;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .childhood-memory .poster:hover {
+    outline-color: var(--gold);
+
+    box-shadow:
+      0 24px 55px rgba(76,35,27,0.25),
+      0 8px 20px rgba(181,138,69,0.18);
+  }
+}
+
+/* =========================================
+   NEW: ROMANTIC CLOSING
+========================================= */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+}
+
+.closing-inner {
+  position: relative;
+  max-width: 850px;
+  width: 100%;
+  padding: 65px 45px;
+  border: 1px solid #d6b77e;
+  background: rgba(255,249,231,0.94);
+
+  box-shadow:
+    0 15px 40px rgba(76,35,27,0.12);
+}
+
+.closing .label {
+  color: var(--red);
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.closing-message {
+  max-width: 580px;
+  margin: 25px auto 30px;
+  color: var(--ink);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.closing-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 28px auto;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.closing-divider::before,
+.closing-divider::after {
+  content: "";
+  display: block;
+  width: 65px;
+  height: 1px;
+  background: #d6b77e;
+}
+
+.closing-date {
+  margin-top: 25px;
+  color: var(--gold);
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   NEW: PREMIUM MUSIC BUTTON
+========================================= */
+
+.music {
+  width: 56px;
+  height: 56px;
+  border: 2px solid #edc77f;
+  color: #fff8e9;
+  background: var(--deep);
+  font-size: 20px;
+
+  box-shadow:
+    0 8px 22px rgba(0,0,0,0.25),
+    0 0 12px rgba(237,199,127,0.15);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .music:hover {
+    transform: scale(1.08);
+    background: var(--red);
+
+    box-shadow:
+      0 10px 25px rgba(0,0,0,0.3),
+      0 0 20px rgba(237,199,127,0.3);
+  }
+}
+
+@keyframes musicPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 22px rgba(0,0,0,0.25),
+      0 0 0 rgba(237,199,127,0);
+  }
+
+  50% {
+    box-shadow:
+      0 8px 22px rgba(0,0,0,0.25),
+      0 0 18px rgba(237,199,127,0.45);
+  }
+}
+
+/* Activated by audio events, not by changing playback logic */
+
+.music.music-playing {
+  animation: musicPulse 2.5s ease-in-out infinite;
+}
+
+/* =========================
+   MOBILE ADJUSTMENTS
+========================= */
+
+@media (max-width:520px) {
+  .dress::before {
+    inset: 12px;
+  }
+
+  .dress::after {
+    top: 20px;
+    right: 22px;
+    font-size: 20px;
+  }
+
+  .dress .ornament {
+    font-size: 32px;
+    letter-spacing: 10px;
+  }
+
+  .rsvp-box {
+    padding: 30px 20px;
+  }
+
+  .calendar-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .calendar-actions .btn {
+    width: min(100%,300px);
+    text-align: center;
+  }
+
+  .childhood-caption {
+    font-size: 15px;
+    padding: 0 10px;
+  }
+
+  .closing-inner {
+    padding: 45px 22px;
+  }
+
+  .closing-message {
+    font-size: 17px;
+  }
+
+  .closing-divider::before,
+  .closing-divider::after {
+    width: 40px;
+  }
+
+  .closing-date {
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .music {
+    width: 50px;
+    height: 50px;
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .envelope,
+  .seal,
+  .open-note {
+    animation: none !important;
+  }
+
+  .scroll-visible {
+    animation: none !important;
+  }
+
+  .count,
+  .rsvp-box .btn.primary,
+  .calendar-actions .btn,
+  .childhood-memory .poster,
+  .music {
+    transition: none !important;
+  }
+
+  .music.music-playing {
+    animation: none !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     DIGITAL ENVELOPE
+========================= -->
+
+<div
+  class="envelope-screen"
+  id="envelopeScreen"
+  aria-label="Open the wedding invitation"
+>
+  <div
+    class="envelope"
+    id="envelope"
+    role="button"
+    tabindex="0"
+  >
+    <div class="env-back"></div>
+
+    <div class="invite-slip">
+      <div>
+        <small>YOU ARE INVITED</small>
+        <b>Seifeddine &amp; Leila Sarra</b>
+        <small>26 MARCH 2027</small>
+      </div>
+    </div>
+
+    <div class="env-flap"></div>
+    <div class="env-front"></div>
+    <div class="seal">S&amp;L</div>
+    <div class="open-note">Click to open</div>
+  </div>
+</div>
+
+<!-- =========================
+     MUSIC
+========================= -->
+
+<button
+  class="music"
+  id="musicBtn"
+  type="button"
+  aria-label="Play or pause music"
+  title="Play or pause music"
+>
+  ♪
+</button>
+
+<audio id="music" loop preload="auto">
+  <source src="wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+  <div class="hero-grid">
+
+    <!-- ENHANCED CHILDHOOD PICTURE -->
+
+    <div class="childhood-memory">
+
+      <img
+        class="poster"
+        src="save-the-date.png"
+        alt="Save the date card for Seifeddine Zouari and Leila Sarra Chaibi, 26 March 2027"
+      >
+
+      <p class="childhood-caption">
+        A beautiful story, years in the making.
+      </p>
+
+    </div>
+
+    <div>
+      <p class="kicker">Together with our families</p>
+
+      <h1>
+        Seifeddine
+        <span>&amp;</span>
+        Leila Sarra
+      </h1>
+
+      <p class="date">Friday · 26 March 2027</p>
+
+      <p class="lead">
+        We invite you to celebrate our wedding with us at
+        Kobbet Ennhas Palace. Your presence will make this special
+        evening even more meaningful.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="#rsvp">RSVP online</a>
+        <a class="btn" href="#details">View details</a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- =========================
+     OUR SPECIAL DAY
+========================= -->
+
+<section id="our-story">
+  <div class="wrap">
+    <p class="label">A celebration of love</p>
+
+    <h2 class="title">Our Special Day</h2>
+
+    <p class="intro">
+      With joyful hearts, we invite you to share the beginning of
+      our new chapter. Join us for a warm evening inspired by
+      Tunisian tradition, family and togetherness.
+    </p>
+  </div>
+</section>
+
+<!-- =========================
+     COUNTDOWN
+========================= -->
+
+<section class="count-section">
+  <div class="wrap">
+
+    <p class="label">Save the date</p>
+
+    <h2 class="title">Until Our Forever Begins</h2>
+
+    <div class="countdown" id="countdown">
+
+      <div class="count">
+        <b id="days">000</b>
+        <span>Days</span>
+      </div>
+
+      <div class="count">
+        <b id="hours">00</b>
+        <span>Hours</span>
+      </div>
+
+      <div class="count">
+        <b id="minutes">00</b>
+        <span>Minutes</span>
+      </div>
+
+      <div class="count">
+        <b id="seconds">00</b>
+        <span>Seconds</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     WEDDING DETAILS
+========================= -->
+
+<section id="details">
+  <div class="wrap">
+
+    <p class="label">Wedding details</p>
+
+    <h2 class="title">When &amp; Where</h2>
+
+    <div class="details">
+
+      <article class="card">
+        <div class="icon">♡</div>
+
+        <h3>The Date</h3>
+
+        <p>
+          Friday<br>
+          <strong>26 March 2027</strong>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">◷</div>
+
+        <h3>The Time</h3>
+
+        <p>
+          Guest arrival at <strong>6:00 PM</strong><br>
+          Ceremony at <strong>6:30 PM</strong><br>
+          Celebration ends at <strong>8:00 PM</strong>
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="icon">⌖</div>
+
+        <h3>The Venue</h3>
+
+        <p>
+          <strong>Kobbet Ennhas Palace</strong><br>
+          Tunisia
+        </p>
+
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener"
+          href="https://maps.app.goo.gl/ZaF5UzBDGvG7Wwkm6"
+        >
+          Open Google Maps
+        </a>
+      </article>
+
+    </div>
+
+    <!-- ADD TO CALENDAR -->
+
+    <div class="calendar-actions">
+
+      <a
+        class="btn"
+        id="googleCalendarBtn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        📅 Google Calendar
+      </a>
+
+      <a
+        class="btn"
+        id="downloadCalendarBtn"
+        href="#"
+      >
+        ♡ Apple / Outlook Calendar
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================
+     PROGRAMME
+========================= -->
+
+<section class="program">
+  <div class="wrap">
+
+    <p class="label">The programme</p>
+
+    <h2 class="title">Order of the Evening</h2>
+
+    <div class="timeline">
+
+      <div class="event">
+        <div class="time">6:00 PM</div>
+        <div class="line"></div>
+
+        <div>
+          <h3>Guest Arrival</h3>
+          <p>Welcome and gathering at Kobbet Ennhas Palace.</p>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="time">6:30 PM</div>
+        <div class="line"></div>
+
+        <div>
+          <h3>Wedding Ceremony</h3>
+          <p>The celebration begins.</p>
+        </div>
+      </div>
+
+      <div class="event">
+        <div class="time">8:00 PM</div>
+        <div class="line"></div>
+
+        <div>
+          <h3>End of Celebration</h3>
+          <p>Thank you for sharing this special evening with us.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     DRESS CODE
+========================= -->
+
+<section class="dress">
+  <div class="wrap">
+
+    <div class="ornament">✦ ◈ ✦</div>
+
+    <p class="label">Dress code</p>
+
+    <h2 class="title">Tunisian Traditional</h2>
+
+    <p class="intro">
+      We warmly invite our guests to celebrate in Tunisian
+      traditional attire and bring the beauty of our heritage to
+      this special evening.
+    </p>
+
+  </div>
+</section>
+
+<!-- =========================
+     ROMANTIC RSVP
+========================= -->
+
+<section id="rsvp">
+  <div class="wrap">
+
+    <p class="label">Kindly reply</p>
+
+    <h2 class="title">
+      We Can't Wait to Celebrate With You
+    </h2>
+
+    <p class="intro">
+      Your presence would mean the world to us.
+      Please let us know if you'll be joining our
+      celebration by 26 February 2027.
+    </p>
+
+    <div class="rsvp-box">
+
+      <div class="ornament">♡</div>
+
+      <h3>Will You Join Us?</h3>
+
+      <p class="rsvp-message">
+        We would be delighted to share this special
+        moment with you. Kindly confirm your attendance
+        through our online invitation form.
+      </p>
+
+      <a
+        class="btn primary"
+        id="rsvpLink"
+        href="https://forms.gle/HfgZYFHGHxpRjKVw6"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ♡ Confirm Your Attendance
+      </a>
+
+      <!-- Preserved for existing RSVP JavaScript -->
+
+      <p class="notice hidden" id="formNotice">
+        RSVP form setup notice.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================
+     NEW ROMANTIC CLOSING
+========================= -->
+
+<section class="closing">
+
+  <div class="closing-inner">
+
+    <p class="label">
+      And So Our Forever Begins
+    </p>
+
+    <div class="closing-divider">
+      ♡
+    </div>
+
+    <p class="closing-message">
+      The most beautiful moments are the ones
+      we share with those we love.
+    </p>
+
+    <h2>
+      Seifeddine &amp; Leila Sarra
+    </h2>
+
+    <div class="closing-divider">
+      ✦
+    </div>
+
+    <p class="closing-date">
+      26 March 2027
+    </p>
+
+    <p>
+      Kobbet Ennhas Palace
+    </p>
+
+  </div>
+
+</section>
+
+<footer>
+  Seifeddine Zouari &amp; Leila Sarra Chaibi · Made with love
+</footer>
+
+<script>
+
+/* =========================
+   CONFIGURATION
+========================= */
+
+const GOOGLE_FORM_URL =
+  "https://forms.gle/HfgZYFHGHxpRjKVw6";
+
+const weddingDate =
+  new Date("2027-03-26T18:30:00+01:00").getTime();
+
+const envelopeScreen =
+  document.getElementById("envelopeScreen");
+
+const envelope =
+  document.getElementById("envelope");
+
+const music =
+  document.getElementById("music");
+
+const musicBtn =
+  document.getElementById("musicBtn");
+
+/* =========================
+   ORIGINAL ENVELOPE FUNCTION
+   UNCHANGED
+========================= */
+
+function openInvite() {
+
+  envelopeScreen.classList.add("breakseal");
+
+  setTimeout(() => {
+
+    envelopeScreen.classList.add("open");
+
+    music
+      .play()
+      .then(() => {
+        musicBtn.textContent = "❚❚";
+      })
+      .catch(() => {});
+
+  }, 1250);
+
+}
+
+envelope.addEventListener("click", openInvite);
+
+envelope.addEventListener("keydown", event => {
+
+  if (event.key === "Enter" || event.key === " ") {
+
+    event.preventDefault();
+
+    openInvite();
+
+  }
+
+});
+
+/* =========================
+   ORIGINAL MUSIC CONTROL
+   UNCHANGED
+========================= */
+
+musicBtn.addEventListener("click", () => {
+
+  if (music.paused) {
+
+    music
+      .play()
+      .then(() => {
+        musicBtn.textContent = "❚❚";
+      })
+      .catch(() => {});
+
+  } else {
+
+    music.pause();
+
+    musicBtn.textContent = "♪";
+
+  }
+
+});
+
+/* =========================
+   ORIGINAL COUNTDOWN LOGIC
+   UNCHANGED
+========================= */
+
+function tick() {
+
+  const remaining = weddingDate - Date.now();
+
+  if (remaining <= 0) {
+
+    document.getElementById("countdown").innerHTML =
+      '<div class="count" style="grid-column:1/-1">' +
+      "<b>Today</b>" +
+      "<span>Our special day</span>" +
+      "</div>";
+
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    String(
+      Math.floor(remaining / 86400000)
+    ).padStart(3, "0");
+
+  document.getElementById("hours").textContent =
+    String(
+      Math.floor((remaining % 86400000) / 3600000)
+    ).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(
+      Math.floor((remaining % 3600000) / 60000)
+    ).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(
+      Math.floor((remaining % 60000) / 1000)
+    ).padStart(2, "0");
+
+}
+
+tick();
+
+setInterval(tick, 1000);
+
+/* =========================
+   ORIGINAL GOOGLE FORMS
+   UNCHANGED
+========================= */
+
+const rsvp =
+  document.getElementById("rsvpLink");
+
+const notice =
+  document.getElementById("formNotice");
+
+if (GOOGLE_FORM_URL) {
+
+  rsvp.href = GOOGLE_FORM_URL;
+
+  rsvp.target = "_blank";
+
+  rsvp.rel = "noopener";
+
+  notice.classList.add("hidden");
+
+} else {
+
+  rsvp.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    notice.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    notice.style.outline = "2px solid #9f251f";
+
+  });
+
+}
+
+/* =========================
+   EXISTING SCROLL ANIMATIONS
+   UNCHANGED
+========================= */
+
+(function initializeScrollAnimations() {
+
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+
+  if (
+    window.matchMedia &&
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  const animatedElements = [
+    document.querySelector("#our-story .wrap"),
+    document.querySelector(".count-section .wrap"),
+
+    ...document.querySelectorAll("#details .card"),
+
+    document.querySelector(".program .wrap"),
+    document.querySelector(".dress .wrap"),
+    document.querySelector("#rsvp .wrap"),
+    document.querySelector(".closing-inner")
+  ].filter(Boolean);
+
+  const detailCards =
+    document.querySelectorAll("#details .card");
+
+  detailCards.forEach((card, index) => {
+    card.classList.add("delay-" + (index + 1));
+  });
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add("scroll-visible");
+          currentObserver.unobserve(entry.target);
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.15,
+      rootMargin: "0px 0px -20px 0px"
+    }
+  );
+
+  animatedElements.forEach(element => {
+    observer.observe(element);
+  });
+
+})();
+
+/* =========================
+   EXISTING ADD TO CALENDAR
+   UNCHANGED
+========================= */
+
+(function initializeWeddingCalendar() {
+
+  const googleCalendarBtn =
+    document.getElementById("googleCalendarBtn");
+
+  const downloadCalendarBtn =
+    document.getElementById("downloadCalendarBtn");
+
+  if (!googleCalendarBtn || !downloadCalendarBtn) {
+    return;
+  }
+
+  const eventTitle =
+    "Seifeddine & Leila Sarra's Wedding";
+
+  const eventLocation =
+    "Kobbet Ennhas Palace, Tunisia";
+
+  const eventDescription =
+    "Join us for our wedding celebration! " +
+    "Guest arrival at 6:00 PM. " +
+    "Ceremony begins at 6:30 PM. " +
+    "Dress code: Tunisian Traditional.";
+
+  const startUTC = "20270326T170000Z";
+  const endUTC = "20270326T190000Z";
+
+  /* GOOGLE CALENDAR */
+
+  const googleCalendarURL =
+    "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent(eventTitle) +
+    "&dates=" + startUTC + "/" + endUTC +
+    "&details=" + encodeURIComponent(eventDescription) +
+    "&location=" + encodeURIComponent(eventLocation);
+
+  googleCalendarBtn.href = googleCalendarURL;
+
+  /* APPLE / OUTLOOK CALENDAR */
+
+  const calendarDetails = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Seifeddine and Leila Sarra Wedding//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:seifeddine-leila-wedding-20270326",
+    "DTSTAMP:20261202T150000Z",
+    "DTSTART:" + startUTC,
+    "DTEND:" + endUTC,
+    "SUMMARY:" + eventTitle,
+    "LOCATION:" + eventLocation,
+    "DESCRIPTION:" + eventDescription,
+    "STATUS:CONFIRMED",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  downloadCalendarBtn.addEventListener(
+    "click",
+    function(event) {
+
+      event.preventDefault();
+
+      const calendarFile = new Blob(
+        [calendarDetails],
+        {
+          type: "text/calendar;charset=utf-8"
+        }
+      );
+
+      const downloadURL =
+        URL.createObjectURL(calendarFile);
+
+      const downloadLink =
+        document.createElement("a");
+
+      downloadLink.href = downloadURL;
+
+      downloadLink.download =
+        "Seifeddine-Leila-Sarra-Wedding.ics";
+
+      document.body.appendChild(downloadLink);
+
+      downloadLink.click();
+
+      downloadLink.remove();
+
+      setTimeout(function() {
+        URL.revokeObjectURL(downloadURL);
+      }, 1000);
+
+    }
+  );
+
+})();
+
+/* =========================================
+   NEW: MUSIC BUTTON VISUAL STATE
+   DOES NOT CHANGE PLAYBACK LOGIC
+========================================= */
+
+(function initializeMusicVisuals() {
+
+  const audio =
+    document.getElementById("music");
+
+  const button =
+    document.getElementById("musicBtn");
+
+  if (!audio || !button) {
+    return;
+  }
+
+  function showMusicPlaying() {
+    button.classList.add("music-playing");
+
+    button.title = "Pause our song";
+
+    button.setAttribute(
+      "aria-label",
+      "Pause background music"
+    );
+  }
+
+  function showMusicPaused() {
+    button.classList.remove("music-playing");
+
+    button.title = "Play our song";
+
+    button.setAttribute(
+      "aria-label",
+      "Play background music"
+    );
+  }
+
+  audio.addEventListener("play", showMusicPlaying);
+
+  audio.addEventListener("pause", showMusicPaused);
+
+  audio.addEventListener("ended", showMusicPaused);
+
+  /* Synchronize the initial visual state */
+
+  if (!audio.paused) {
+    showMusicPlaying();
+  } else {
+    showMusicPaused();
+  }
+
+})();
+
+</script>
+
+</body>
+</html>
