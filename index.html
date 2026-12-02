@@ -8,7 +8,7 @@
 
 <title>Seifeddine &amp; Leila Sarra | 26 March 2027</title>
 
-<!-- TYPOGRAPHY ONLY -->
+<!-- EXISTING TYPOGRAPHY -->
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1304,12 +1304,9 @@ footer {
   }
 }
 
-/* =========================================
-   NEW: TYPOGRAPHY ENHANCEMENTS ONLY
-   NO LAYOUT OR FUNCTIONALITY CHANGES
-========================================= */
-
-/* Couple's names */
+/* =========================
+   EXISTING TYPOGRAPHY
+========================= */
 
 .hero h1 {
   font-family: var(--font-elegant);
@@ -1317,29 +1314,21 @@ footer {
   letter-spacing: -0.5px;
 }
 
-/* Romantic ampersand */
-
 .hero h1 span {
   font-family: var(--font-romantic);
   font-weight: 400;
   font-style: normal;
 }
 
-/* Section headings */
-
 .title {
   font-family: var(--font-elegant);
   font-weight: 500;
 }
 
-/* Wedding date */
-
 .date {
   font-family: var(--font-elegant);
   font-weight: 600;
 }
-
-/* Section labels */
 
 .label,
 .kicker {
@@ -1347,14 +1336,10 @@ footer {
   font-weight: 600;
 }
 
-/* Buttons */
-
 .btn {
   font-family: var(--font-modern);
   font-weight: 600;
 }
-
-/* Wedding details */
 
 .card h3,
 .event h3,
@@ -1363,22 +1348,16 @@ footer {
   font-weight: 600;
 }
 
-/* Countdown numbers */
-
 .count b {
   font-family: var(--font-elegant);
   font-weight: 500;
 }
-
-/* Childhood picture caption */
 
 .childhood-caption {
   font-family: var(--font-romantic);
   font-style: normal;
   font-size: 28px;
 }
-
-/* Closing section */
 
 .closing h2 {
   font-family: var(--font-elegant);
@@ -1390,24 +1369,317 @@ footer {
   font-style: italic;
 }
 
-/* Envelope typography */
-
 .invite-slip b,
 .seal {
   font-family: var(--font-elegant);
 }
 
-/* Opening instruction */
-
 .open-note {
   font-family: var(--font-modern);
 }
 
-/* Mobile caption */
-
 @media (max-width: 520px) {
   .childhood-caption {
     font-size: 25px;
+  }
+}
+
+/* =========================================
+   NEW ENHANCEMENT 1
+   ELEGANT SECTION TRANSITIONS
+========================================= */
+
+/*
+  Decorative transitions only.
+  No JavaScript or scroll observer changes.
+*/
+
+#our-story,
+#details,
+.program,
+#rsvp {
+  position: relative;
+}
+
+/* Fine gold divider at the bottom of selected sections */
+
+#our-story::after,
+#details::after,
+.program::after {
+  content: "";
+
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(180px, 45%);
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d6b77e,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Subtle ivory-to-champagne transition */
+
+#our-story {
+  background: linear-gradient(
+    180deg,
+    #fff8e9 0%,
+    #fdf2df 100%
+  );
+}
+
+#details {
+  background: linear-gradient(
+    180deg,
+    #fff8e9 0%,
+    #fcf1df 100%
+  );
+}
+
+#rsvp {
+  background: linear-gradient(
+    180deg,
+    #fff8e9 0%,
+    #f9ecd7 100%
+  );
+}
+
+/* Decorative gold diamond above section headings */
+
+#our-story .title::before,
+#details .title::before,
+.program .title::before,
+#rsvp .title::before {
+  content: "◆";
+
+  display: block;
+
+  margin: 0 auto 12px;
+
+  color: #b58a45;
+
+  font-family: Georgia, serif;
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* =========================================
+   NEW ENHANCEMENT 2
+   PREMIUM S&L WAX MONOGRAM
+========================================= */
+
+/*
+  Only decorative properties are changed.
+  Position, size, z-index, click handling,
+  opening transitions and animation classes
+  remain untouched.
+*/
+
+.seal {
+  color: #f8dfb0;
+
+  font-family: var(--font-elegant);
+  font-size: 31px;
+  font-weight: 600;
+
+  letter-spacing: -1px;
+
+  border: 3px double #e7bd7a;
+
+  background: radial-gradient(
+    circle at 32% 25%,
+    #bd4b40 0%,
+    #9f302a 30%,
+    #6d1715 78%,
+    #50100f 100%
+  );
+
+  text-shadow:
+    0 1px 1px rgba(0,0,0,0.35),
+    0 -1px 1px rgba(255,230,180,0.25);
+}
+
+/* Inner embossed gold ring */
+
+.seal::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 7px;
+
+  border: 1px solid rgba(237,199,127,0.65);
+  border-radius: 50%;
+
+  box-shadow:
+    inset 0 1px 2px rgba(0,0,0,0.2),
+    0 1px 1px rgba(255,230,180,0.15);
+
+  pointer-events: none;
+}
+
+/* Fine inner highlight */
+
+.seal::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 12px;
+
+  border: 1px solid rgba(255,230,180,0.15);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   NEW ENHANCEMENT 3
+   REFINED WEDDING DETAILS CARDS
+========================================= */
+
+/* Premium ivory stationery appearance */
+
+#details .card {
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #fff7e8
+  );
+
+  border: 1px solid #dfc79c;
+  border-radius: 6px;
+
+  box-shadow:
+    0 12px 30px rgba(104,51,38,0.07),
+    0 2px 8px rgba(181,138,69,0.05);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Thin gold accent across the top */
+
+#details .card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 20%;
+  right: 20%;
+
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d6b77e,
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* Refined icon presentation */
+
+#details .card .icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  margin: 0 auto 18px;
+
+  border: 1px solid rgba(181,138,69,0.4);
+  border-radius: 50%;
+
+  color: var(--red);
+  background: rgba(255,248,233,0.75);
+
+  font-size: 27px;
+}
+
+/* Heading hierarchy */
+
+#details .card h3 {
+  margin: 12px 0 16px;
+
+  color: var(--deep);
+
+  font-family: var(--font-elegant);
+  font-size: 29px;
+  font-weight: 600;
+}
+
+/* Consistent card text */
+
+#details .card p {
+  line-height: 1.8;
+}
+
+/* Elegant desktop interaction */
+
+@media (hover:hover) and (pointer:fine) {
+  #details .card:hover {
+    transform: translateY(-5px);
+
+    border-color: #b58a45;
+
+    box-shadow:
+      0 18px 38px rgba(104,51,38,0.13),
+      0 4px 12px rgba(181,138,69,0.1);
+  }
+
+  #details .card:hover .icon {
+    border-color: #b58a45;
+  }
+}
+
+/* =========================================
+   NEW ENHANCEMENTS
+   MOBILE AND ACCESSIBILITY
+========================================= */
+
+@media (max-width: 520px) {
+  #details .card {
+    padding: 32px 22px;
+  }
+
+  #details .card h3 {
+    font-size: 27px;
+  }
+
+  #our-story .title::before,
+  #details .title::before,
+  .program .title::before,
+  #rsvp .title::before {
+    margin-bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #details .card {
+    transition: none !important;
+  }
+
+  #details .card:hover {
+    transform: none !important;
   }
 }
 
@@ -1417,7 +1689,7 @@ footer {
 <body>
 
 <!-- =========================
-     CLOSED IVORY ENVELOPE
+   CLOSED IVORY ENVELOPE
 ========================= -->
 
 <div
@@ -1450,7 +1722,7 @@ footer {
 </div>
 
 <!-- =========================
-     MUSIC
+   MUSIC
 ========================= -->
 
 <button
@@ -1468,7 +1740,7 @@ footer {
 </audio>
 
 <!-- =========================
-     HERO
+   HERO
 ========================= -->
 
 <header class="hero">
@@ -1518,7 +1790,7 @@ footer {
 </header>
 
 <!-- =========================
-     OUR SPECIAL DAY
+   OUR SPECIAL DAY
 ========================= -->
 
 <section id="our-story">
@@ -1536,7 +1808,7 @@ footer {
 </section>
 
 <!-- =========================
-     COUNTDOWN
+   COUNTDOWN
 ========================= -->
 
 <section class="count-section">
@@ -1570,7 +1842,7 @@ footer {
 </section>
 
 <!-- =========================
-     WEDDING DETAILS
+   WEDDING DETAILS
 ========================= -->
 
 <section id="details">
@@ -1650,7 +1922,7 @@ footer {
 </section>
 
 <!-- =========================
-     PROGRAMME
+   PROGRAMME
 ========================= -->
 
 <section class="program">
@@ -1696,7 +1968,7 @@ footer {
 </section>
 
 <!-- =========================
-     DRESS CODE
+   DRESS CODE
 ========================= -->
 
 <section class="dress">
@@ -1716,7 +1988,7 @@ footer {
 </section>
 
 <!-- =========================
-     ROMANTIC RSVP
+   ROMANTIC RSVP
 ========================= -->
 
 <section id="rsvp">
@@ -1762,7 +2034,7 @@ footer {
 </section>
 
 <!-- =========================
-     ROMANTIC CLOSING
+   ROMANTIC CLOSING
 ========================= -->
 
 <section class="closing">
