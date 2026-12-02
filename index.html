@@ -6,9 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#8f1f1b">
 
-<title>Seifeddine & Leila Sarra | 26 March 2027</title>
+<title>Seifeddine &amp; Leila Sarra | 26 March 2027</title>
 
 <style>
+
+/* =========================
+   ORIGINAL DESIGN
+========================= */
 
 :root {
   --red: #9f251f;
@@ -39,6 +43,10 @@ body {
 .hidden {
   display: none !important;
 }
+
+/* =========================
+   DIGITAL ENVELOPE
+========================= */
 
 .envelope-screen {
   position: fixed;
@@ -176,6 +184,10 @@ body {
   font: 700 12px Arial,sans-serif;
 }
 
+/* =========================
+   HERO
+========================= */
+
 .hero {
   min-height: 100vh;
   display: grid;
@@ -287,6 +299,10 @@ body {
   background: var(--red);
 }
 
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
 section {
   padding: 90px 20px;
 }
@@ -317,6 +333,10 @@ section {
   font-size: 18px;
   line-height: 1.8;
 }
+
+/* =========================
+   COUNTDOWN
+========================= */
 
 .count-section {
   background: var(--deep);
@@ -354,6 +374,10 @@ section {
   text-transform: uppercase;
 }
 
+/* =========================
+   WEDDING DETAILS
+========================= */
+
 .details {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -382,6 +406,10 @@ section {
 .card p {
   line-height: 1.75;
 }
+
+/* =========================
+   PROGRAMME
+========================= */
 
 .program {
   background: #f0dfc0;
@@ -445,14 +473,15 @@ section {
   margin: 5px 0;
 }
 
-/* DRESS CODE SECTION */
+/* =========================
+   DRESS CODE
+========================= */
 
 .dress {
   background: linear-gradient(#8c1e19ee,#6c1714f2);
   color: white;
 }
 
-/* ONLY COLOR CHANGE: Dress Code label is now gold */
 .dress .label {
   color: #edc77f;
 }
@@ -466,6 +495,10 @@ section {
   color: #edc77f;
   letter-spacing: 14px;
 }
+
+/* =========================
+   RSVP
+========================= */
 
 .rsvp-box {
   max-width: 760px;
@@ -491,6 +524,10 @@ section {
   border-radius: 7px;
 }
 
+/* =========================
+   CLOSING
+========================= */
+
 .closing {
   padding: 100px 20px;
   background:
@@ -512,6 +549,10 @@ section {
   font-weight: normal;
   margin: 0;
 }
+
+/* =========================
+   MUSIC
+========================= */
 
 .music {
   position: fixed;
@@ -536,6 +577,10 @@ footer {
   color: #f2d9af;
   font-size: 13px;
 }
+
+/* =========================
+   MOBILE
+========================= */
 
 @media(max-width:820px) {
   .hero-grid {
@@ -565,12 +610,10 @@ footer {
   }
 }
 
-  /* =========================================
+/* =========================
    ENVELOPE VISUAL ENHANCEMENTS
-   CSS ONLY - NO JAVASCRIPT CHANGES
-========================================= */
-
-/* 1. Gentle floating animation */
+   EXISTING WORKING ANIMATIONS
+========================= */
 
 @keyframes gentleEnvelopeFloat {
   0%, 100% {
@@ -586,26 +629,21 @@ footer {
   animation: gentleEnvelopeFloat 4s ease-in-out infinite;
 }
 
-/* Stop floating when the envelope opens */
-
 .envelope-screen.breakseal .envelope {
   animation: none;
 }
-
-
-/* 2. Elegant golden glow around the seal */
 
 @keyframes elegantSealGlow {
   0%, 100% {
     box-shadow:
       0 6px 12px #63322666,
-      0 0 0 rgba(237, 199, 127, 0);
+      0 0 0 rgba(237,199,127,0);
   }
 
   50% {
     box-shadow:
       0 6px 12px #63322666,
-      0 0 18px rgba(237, 199, 127, 0.45);
+      0 0 18px rgba(237,199,127,.45);
   }
 }
 
@@ -613,18 +651,13 @@ footer {
   animation: elegantSealGlow 3s ease-in-out infinite;
 }
 
-/* Stop glow during opening */
-
 .envelope-screen.breakseal .seal {
   animation: none;
 }
 
-
-/* 3. Subtle Click to Open animation */
-
 @keyframes invitationHintFade {
   0%, 100% {
-    opacity: 0.65;
+    opacity: .65;
   }
 
   50% {
@@ -636,27 +669,19 @@ footer {
   animation: invitationHintFade 2.8s ease-in-out infinite;
 }
 
-/* Stop hint animation when clicked */
-
 .envelope-screen.breakseal .open-note {
   animation: none;
 }
 
+/* =========================
+   NEW: OUR SPECIAL DAY SCROLL REVEAL
+========================= */
 
-/* 4. Accessibility: respect reduced-motion settings */
-
-@media (prefers-reduced-motion: reduce) {
-  .envelope,
-  .seal,
-  .open-note {
-    animation: none !important;
-  }
-}
-
-  /* =========================================
-   ELEGANT SCROLL ANIMATIONS
-   PHASE 1: OUR SPECIAL DAY
-========================================= */
+/*
+  The section remains visible by default.
+  JavaScript adds this class when the section
+  enters the viewport.
+*/
 
 @keyframes elegantReveal {
   from {
@@ -670,24 +695,38 @@ footer {
   }
 }
 
-/* Animation activates only when the section becomes visible */
-
 .scroll-visible {
   animation: elegantReveal 0.7s ease-out both;
 }
 
-/* Accessibility */
+/* =========================
+   ACCESSIBILITY
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .envelope,
+  .seal,
+  .open-note {
+    animation: none !important;
+  }
+
   .scroll-visible {
     animation: none !important;
   }
 }
+
 </style>
-  
 </head>
 
 <body>
+
+<!-- =========================
+     DIGITAL ENVELOPE
+========================= -->
 
 <div
   class="envelope-screen"
@@ -717,6 +756,10 @@ footer {
   </div>
 </div>
 
+<!-- =========================
+     MUSIC
+========================= -->
+
 <button
   class="music"
   id="musicBtn"
@@ -730,6 +773,10 @@ footer {
 <audio id="music" loop preload="auto">
   <source src="wedding-music.mp3" type="audio/mpeg">
 </audio>
+
+<!-- =========================
+     HERO
+========================= -->
 
 <header class="hero">
   <div class="hero-grid">
@@ -766,6 +813,10 @@ footer {
   </div>
 </header>
 
+<!-- =========================
+     OUR SPECIAL DAY
+========================= -->
+
 <section id="our-story">
   <div class="wrap">
     <p class="label">A celebration of love</p>
@@ -779,6 +830,10 @@ footer {
     </p>
   </div>
 </section>
+
+<!-- =========================
+     COUNTDOWN
+========================= -->
 
 <section class="count-section">
   <div class="wrap">
@@ -810,6 +865,10 @@ footer {
   </div>
 </section>
 
+<!-- =========================
+     WEDDING DETAILS
+========================= -->
+
 <section id="details">
   <div class="wrap">
     <p class="label">Wedding details</p>
@@ -820,7 +879,9 @@ footer {
 
       <article class="card">
         <div class="icon">♡</div>
+
         <h3>The Date</h3>
+
         <p>
           Friday<br>
           <strong>26 March 2027</strong>
@@ -829,7 +890,9 @@ footer {
 
       <article class="card">
         <div class="icon">◷</div>
+
         <h3>The Time</h3>
+
         <p>
           Guest arrival at <strong>6:00 PM</strong><br>
           Ceremony at <strong>6:30 PM</strong><br>
@@ -839,7 +902,9 @@ footer {
 
       <article class="card">
         <div class="icon">⌖</div>
+
         <h3>The Venue</h3>
+
         <p>
           <strong>Kobbet Ennhas Palace</strong><br>
           Tunisia
@@ -859,6 +924,10 @@ footer {
   </div>
 </section>
 
+<!-- =========================
+     PROGRAMME
+========================= -->
+
 <section class="program">
   <div class="wrap">
     <p class="label">The programme</p>
@@ -870,6 +939,7 @@ footer {
       <div class="event">
         <div class="time">6:00 PM</div>
         <div class="line"></div>
+
         <div>
           <h3>Guest Arrival</h3>
           <p>Welcome and gathering at Kobbet Ennhas Palace.</p>
@@ -879,6 +949,7 @@ footer {
       <div class="event">
         <div class="time">6:30 PM</div>
         <div class="line"></div>
+
         <div>
           <h3>Wedding Ceremony</h3>
           <p>The celebration begins.</p>
@@ -888,6 +959,7 @@ footer {
       <div class="event">
         <div class="time">8:00 PM</div>
         <div class="line"></div>
+
         <div>
           <h3>End of Celebration</h3>
           <p>Thank you for sharing this special evening with us.</p>
@@ -897,6 +969,10 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- =========================
+     DRESS CODE
+========================= -->
 
 <section class="dress">
   <div class="wrap">
@@ -913,6 +989,10 @@ footer {
     </p>
   </div>
 </section>
+
+<!-- =========================
+     RSVP
+========================= -->
 
 <section id="rsvp">
   <div class="wrap">
@@ -953,6 +1033,10 @@ footer {
   </div>
 </section>
 
+<!-- =========================
+     CLOSING
+========================= -->
+
 <section class="closing">
   <div class="closing-inner">
     <p class="label">With love</p>
@@ -968,6 +1052,10 @@ footer {
 </footer>
 
 <script>
+
+/* =========================
+   EXISTING CONFIGURATION
+========================= */
 
 const GOOGLE_FORM_URL =
   "https://forms.gle/HfgZYFHGHxpRjKVw6";
@@ -986,6 +1074,11 @@ const music =
 
 const musicBtn =
   document.getElementById("musicBtn");
+
+/* =========================
+   ORIGINAL ENVELOPE FUNCTION
+   UNCHANGED
+========================= */
 
 function openInvite() {
   envelopeScreen.classList.add("breakseal");
@@ -1011,6 +1104,11 @@ envelope.addEventListener("keydown", event => {
   }
 });
 
+/* =========================
+   ORIGINAL MUSIC CONTROL
+   UNCHANGED
+========================= */
+
 musicBtn.addEventListener("click", () => {
   if (music.paused) {
     music
@@ -1024,6 +1122,11 @@ musicBtn.addEventListener("click", () => {
     musicBtn.textContent = "♪";
   }
 });
+
+/* =========================
+   ORIGINAL COUNTDOWN
+   UNCHANGED
+========================= */
 
 function tick() {
   const remaining = weddingDate - Date.now();
@@ -1062,6 +1165,11 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
+/* =========================
+   ORIGINAL GOOGLE FORMS
+   UNCHANGED
+========================= */
+
 const rsvp =
   document.getElementById("rsvpLink");
 
@@ -1085,6 +1193,63 @@ if (GOOGLE_FORM_URL) {
     notice.style.outline = "2px solid #9f251f";
   });
 }
+
+/* =========================================
+   NEW: OUR SPECIAL DAY SCROLL ANIMATION
+   INDEPENDENT OF ENVELOPE FUNCTIONALITY
+========================================= */
+
+(function initializeStoryAnimation() {
+
+  const storySection =
+    document.getElementById("our-story");
+
+  // Exit safely if the section cannot be found.
+  if (!storySection) {
+    return;
+  }
+
+  // Respect reduced-motion preferences.
+  if (
+    window.matchMedia &&
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  ) {
+    return;
+  }
+
+  // Older browsers display the section normally.
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    function(entries, currentObserver) {
+
+      entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+
+          // Activate the existing CSS animation.
+          entry.target.classList.add("scroll-visible");
+
+          // Animate only once.
+          currentObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.2
+    }
+  );
+
+  observer.observe(storySection);
+
+})();
 
 </script>
 
